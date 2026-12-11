@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>钟知烨 作品集</title>
-<meta name="claude:search" content="一位 AI 产品经理（内容方向）的个人作品集网站，简约线条风格。首屏是一片会随鼠标弯曲、在点击处荡开波纹的细线，首屏飘着可以拨开的代码雪。往下是本人设计的 3D 打印模板（附线上链接）、桌面端游戏 Skill、封面 skill、一个奶茶主题网页设计作业、AIGC 短片和经历。">
+<meta name="claude:search" content="一位 AI 产品经理（内容方向）的个人作品集网站，简约线条风格。首屏是一片会随鼠标弯曲、在点击处荡开波纹的细线，首屏飘着可以拨开的代码雪，点奶茶杯会被吸进奶茶、眨眼后看到一个奶茶主题网站。往下是本人设计的 3D 打印模板（附线上链接）、桌面端游戏 Skill、封面 skill、一个奶茶主题网页设计作业、AIGC 短片和经历。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -188,6 +188,50 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
 .pages span{font-size:13px;color:var(--mute)}
 .pages b{display:block;font:500 15px "Noto Sans SC",sans-serif;color:var(--ink)}
 .end-row>span:first-child{font-size:15px;color:var(--mute)}
+.cup{all:unset;cursor:pointer;display:block;max-width:420px;width:100%;margin:0 auto}
+.cup:focus-visible{outline:2px solid var(--red);outline-offset:6px}
+.cup svg{width:100%;height:auto;overflow:visible}
+.cup .glass{fill:none;stroke:var(--ink);stroke-width:1.5}
+.cup .lid{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.cup .shine{stroke:var(--ink);stroke-width:1;opacity:.25}
+.cup .straw rect{fill:var(--bg);stroke:var(--red);stroke-width:1.5}
+.cup .straw{transition:transform .4s}
+.cup:hover .straw{transform:translateY(-10px)}
+.cup .wave{fill:#e8cba6;animation:wave 3.2s linear infinite}
+.cup .tea{transition:transform 1s cubic-bezier(.5,0,.8,.4)}
+.cup.sipping .tea{transform:translateY(240px)}
+.cup .pearl{fill:#3b2a20;animation:bob 2.4s ease-in-out infinite;animation-delay:var(--d);transform-box:fill-box}
+.cup:hover .pearl{animation-duration:.9s}
+.cup.sipping .pearl{transform:translateY(-60px);transition:transform .8s}
+@keyframes wave{to{transform:translateX(200px)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.sip{font:500 16px "Noto Sans SC",sans-serif;min-height:48px;padding:0 24px;margin-top:24px;border-radius:99px;border:1px solid var(--red);background:transparent;color:var(--red);cursor:pointer;transition:background .2s,color .2s}
+.sip:hover{background:var(--red);color:#fff}
+.dive{position:fixed;inset:0;z-index:70;pointer-events:none}
+.dive canvas{width:100%;height:100%}
+.lids{position:fixed;inset:0;z-index:80;pointer-events:none}
+.lids i{position:absolute;left:-10%;width:120%;height:52%;background:#140d08}
+.lids .top{top:0;border-radius:0 0 50% 50%/0 0 22% 22%;transform:translateY(-105%)}
+.lids .bot{bottom:0;border-radius:50% 50% 0 0/22% 22% 0 0;transform:translateY(105%)}
+.lids.shut .top,.lids.shut .bot{transform:translateY(0);transition:transform .38s cubic-bezier(.6,0,.9,.6)}
+.lids.wake .top{animation:lidTop 1.4s ease-out forwards}
+.lids.wake .bot{animation:lidBot 1.4s ease-out forwards}
+@keyframes lidTop{0%{transform:translateY(0)}25%{transform:translateY(-55%)}38%{transform:translateY(-8%)}100%{transform:translateY(-105%)}}
+@keyframes lidBot{0%{transform:translateY(0)}25%{transform:translateY(55%)}38%{transform:translateY(8%)}100%{transform:translateY(105%)}}
+.tea-site[hidden],.dive[hidden],.lids[hidden]{display:none}
+.tea-site{position:fixed;inset:0;z-index:75;display:flex;flex-direction:column;background:#fff6ec}
+.tea-site.waking .tea-view img{animation:wake 1.5s ease-out}
+.tea-site.leaving{opacity:0;transform:scale(.97);transition:opacity .35s,transform .35s}
+@keyframes wake{0%{filter:blur(12px);transform:scale(1.06)}45%{filter:blur(6px)}100%{filter:blur(0);transform:scale(1)}}
+.tea-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px max(3vw,14px);background:#f08a4b;color:#fff}
+.tea-bar b{font:700 17px "Noto Sans SC",sans-serif}
+.tea-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-right:auto}
+.tea-tabs button,#teaClose{font:400 14px "Noto Sans SC",sans-serif;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;cursor:pointer}
+.tea-tabs button[aria-pressed=true]{background:#fff;color:#d8692b}
+#teaClose{background:#fff;color:#d8692b;border-color:#fff;font-weight:500}
+.tea-tabs button:focus-visible,#teaClose:focus-visible{outline:2px solid #3b2a20;outline-offset:2px}
+.tea-view{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.tea-view img{display:block;width:100%;max-width:1200px;margin:0 auto}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
 dialog{border:0;padding:0;background:transparent;max-width:min(1200px,94vw);width:100%}
 dialog::backdrop{background:color-mix(in srgb,var(--bg) 92%,transparent)}
@@ -271,14 +315,24 @@ dialog .x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-ra
 
 <section class="band" id="web">
   <div class="wrap web-grid">
-    <div class="browser">
-      <div class="bar"><i></i><i></i><i></i><span id="webUrl">奶茶博物馆 / 首页</span></div>
-      <div class="view" id="webView" tabindex="0" aria-label="网页截图，可滚动"><img id="webImg" src="img/milktea/index-long.jpg" alt="奶茶博物馆首页整页截图"></div>
-    </div>
+    <button class="cup" id="cup" type="button" aria-label="进入奶茶博物馆">
+      <svg viewBox="0 0 400 430" aria-hidden="true">
+        <defs><clipPath id="cupIn"><path d="M108 112 L292 112 L268 398 Q200 410 132 398 Z"/></clipPath></defs>
+        <g clip-path="url(#cupIn)">
+          <g class="tea"><path class="wave" d="M-400 170 q50 -14 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V440 H-400 Z"/></g>
+          <g class="pearls"><circle class="pearl" cx="150" cy="360" r="13" style="--d:0s"/><circle class="pearl" cx="178" cy="368" r="12" style="--d:0.3s"/><circle class="pearl" cx="206" cy="362" r="13" style="--d:0.6s"/><circle class="pearl" cx="234" cy="368" r="12" style="--d:0.15s"/><circle class="pearl" cx="258" cy="358" r="12" style="--d:0.45s"/><circle class="pearl" cx="164" cy="336" r="12" style="--d:0.75s"/><circle class="pearl" cx="192" cy="340" r="13" style="--d:0.2s"/><circle class="pearl" cx="222" cy="338" r="12" style="--d:0.5s"/><circle class="pearl" cx="248" cy="334" r="11" style="--d:0.9s"/><circle class="pearl" cx="178" cy="314" r="11" style="--d:0.35s"/><circle class="pearl" cx="208" cy="316" r="12" style="--d:0.65s"/><circle class="pearl" cx="236" cy="312" r="11" style="--d:0.05s"/></g>
+        </g>
+        <path class="glass" d="M100 100 L300 100 L270 402 Q200 416 130 402 Z"/>
+        <path class="lid" d="M92 100 Q200 70 308 100 L300 112 L100 112 Z"/>
+        <g class="straw"><rect x="214" y="12" width="20" height="330" rx="2" transform="rotate(12 224 180)"/></g>
+        <path class="shine" d="M122 140 L140 380"/>
+      </svg>
+    </button>
     <div>
       <h2>奶茶<b>博物馆</b></h2>
-      <p class="lead" style="margin-top:14px">课程期末设计作业：一个关于奶茶的小网站。“发现美味、记录生活、分享快乐”，用暖橙色和插画感的奶茶杯做主视觉，5 个页面。</p>
-      <div class="pages" id="pages" role="group" aria-label="切换页面"></div>
+      <p class="lead" style="margin-top:14px">课程小组期末作业：一个关于奶茶的小网站。“发现美味、记录生活、分享快乐”，暖橙色配插画感的奶茶杯，5 个页面。</p>
+      <button class="sip" id="sip" type="button">吸一口，进去看看</button>
+      <div class="pages" id="pages" role="group" aria-label="直接进入某个页面"></div>
     </div>
   </div>
 </section>
@@ -326,6 +380,13 @@ dialog .x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-ra
 </section>
 <footer><span class="clock" aria-label="深圳当前时间"><svg viewBox="-10 -10 20 20" aria-hidden="true"><circle r="9" fill="none" stroke="currentColor"/><line id="hh" y2="-5" stroke="currentColor"/><line id="mm" y2="-7.5" stroke="#ff4a1c"/></svg><span id="clockText">深圳</span></span>© 2026 钟知烨 · 模板、skill 与封面来自 Meshy</footer>
 
+<div class="dive" id="dive" hidden aria-hidden="true"><canvas id="diveCv"></canvas></div>
+<div class="lids" id="lids" hidden aria-hidden="true"><i class="top"></i><i class="bot"></i></div>
+<div class="tea-site" id="teaSite" hidden role="dialog" aria-modal="true" aria-label="奶茶博物馆">
+  <div class="tea-bar"><b>奶茶博物馆</b><div class="tea-tabs" id="teaTabs" role="group" aria-label="页面"></div><button type="button" id="teaClose">回到作品集 ×</button></div>
+  <div class="tea-view" id="teaView" tabindex="0"><img id="teaImg" alt=""></div>
+</div>
+
 <dialog id="box" aria-label="大图">
   <button class="x" type="button" id="close" aria-label="关闭">×</button>
   <div class="frame"><img id="boxImg" alt=""></div>
@@ -362,11 +423,47 @@ document.getElementById('wall').innerHTML=wall.map(k=>`<button class="zoom" type
 const vids=[...document.querySelectorAll('.demo video')];
 const vio=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(still)continue;if(e.isIntersecting){const p=v.play();if(p)p.catch(()=>{v.controls=true})}else v.pause()}},{threshold:.4});
 for(const v of vids){if(still)v.controls=true;vio.observe(v);v.addEventListener('click',()=>{v.paused?v.play():v.pause()})}
-const webImg=document.getElementById('webImg'),webView=document.getElementById('webView'),webUrl=document.getElementById('webUrl'),pagesEl=document.getElementById('pages');
-let page='index';
-const renderPages=()=>{pagesEl.innerHTML=pages.map(p=>`<button type="button" data-p="${p[0]}" aria-pressed="${p[0]===page}"><img src="img/milktea/${p[0]}.jpg" alt="" loading="lazy"><span><b>${esc(p[1])}</b>${esc(p[2])}</span></button>`).join('')};
-renderPages();
-pagesEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;page=b.dataset.p;const p=pages.find(x=>x[0]===page);webImg.src=`img/milktea/${page}-long.jpg`;webImg.alt=`奶茶博物馆${p[1]}页面截图`;webUrl.textContent=`奶茶博物馆 / ${p[1]}`;webView.scrollTop=0;renderPages()});
+const pagesEl=document.getElementById('pages'),cup=document.getElementById('cup'),dive=document.getElementById('dive'),dcv=document.getElementById('diveCv'),dctx=dcv.getContext('2d'),lids=document.getElementById('lids'),teaSite=document.getElementById('teaSite'),teaTabs=document.getElementById('teaTabs'),teaImg=document.getElementById('teaImg'),teaView=document.getElementById('teaView'),teaClose=document.getElementById('teaClose');
+pagesEl.innerHTML=pages.map(p=>`<button type="button" data-p="${p[0]}"><img src="img/milktea/${p[0]}.jpg" alt="" loading="lazy"><span><b>${esc(p[1])}</b>${esc(p[2])}</span></button>`).join('');
+let teaPage='index',diving=false,lastFocus=null;
+const showPage=k=>{teaPage=k;const p=pages.find(x=>x[0]===k);teaImg.src=`img/milktea/${k}-long.jpg`;teaImg.alt=`奶茶博物馆${p[1]}页面截图`;teaView.scrollTop=0;teaTabs.innerHTML=pages.map(x=>`<button type="button" data-p="${x[0]}" aria-pressed="${x[0]===k}">${esc(x[1])}</button>`).join('')};
+teaTabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showPage(b.dataset.p)});
+const openSite=()=>{showPage(teaPage);teaSite.hidden=false;document.documentElement.style.overflow='hidden';teaClose.focus({preventScroll:true})};
+const closeSite=()=>{teaSite.classList.add('leaving');setTimeout(()=>{teaSite.hidden=true;teaSite.classList.remove('leaving','waking');document.documentElement.style.overflow='';cup.classList.remove('sipping');diving=false;lastFocus?.focus({preventScroll:true})},still?0:350)};
+teaClose.addEventListener('click',closeSite);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!teaSite.hidden)closeSite()});
+const sipInto=(k,from)=>{
+  if(diving)return;diving=true;lastFocus=document.activeElement;teaPage=k||'index';
+  if(still){openSite();return}
+  cup.classList.add('sipping');
+  const r=(from||cup).getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2;
+  const d=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;
+  dcv.width=W*d;dcv.height=H*d;dctx.setTransform(d,0,0,d,0,0);
+  const bubbles=Array.from({length:46},()=>({x:Math.random()*W,y:H+Math.random()*H*.8,r:8+Math.random()*18,v:2+Math.random()*4,w:Math.random()*6}));
+  dive.hidden=false;
+  const t0=performance.now(),RISE=1150;
+  const frame=t=>{
+    const k=Math.min(1,(t-t0)/RISE),e=k<.5?2*k*k:1-(-2*k+2)**2/2;
+    dctx.clearRect(0,0,W,H);
+    const R=Math.hypot(Math.max(ox,W-ox),Math.max(oy,H-oy))*e*1.1;
+    dctx.save();dctx.beginPath();
+    for(let a=0;a<=Math.PI*2+.01;a+=Math.PI/48){const wob=1+Math.sin(a*6+t/90)*.04*(1-e*.5);const rr=R*wob;a===0?dctx.moveTo(ox+Math.cos(a)*rr,oy+Math.sin(a)*rr):dctx.lineTo(ox+Math.cos(a)*rr,oy+Math.sin(a)*rr)}
+    dctx.closePath();
+    const g=dctx.createRadialGradient(ox,oy,0,ox,oy,Math.max(R,1));g.addColorStop(0,'#c99566');g.addColorStop(1,'#e8cba6');
+    dctx.fillStyle=g;dctx.fill();dctx.clip();
+    for(const b of bubbles){b.y-=b.v*(1+e*3);b.w+=.05;const bx=b.x+Math.sin(b.w)*8;dctx.beginPath();dctx.arc(bx,b.y,b.r,0,Math.PI*2);dctx.fillStyle='#3b2a20';dctx.fill();dctx.beginPath();dctx.arc(bx-b.r*.35,b.y-b.r*.35,b.r*.22,0,Math.PI*2);dctx.fillStyle='rgba(255,255,255,.35)';dctx.fill();if(b.y<-30)b.y=H+30}
+    dctx.restore();
+    if(k<1||t-t0<RISE+380)requestAnimationFrame(frame);else blink();
+  };
+  requestAnimationFrame(frame);
+};
+const blink=()=>{
+  lids.hidden=false;lids.className='lids shut';
+  setTimeout(()=>{dive.hidden=true;openSite();teaSite.classList.add('waking');lids.className='lids wake';setTimeout(()=>{lids.hidden=true;lids.className='lids'},1500)},520);
+};
+cup.addEventListener('click',()=>sipInto('index',cup));
+document.getElementById('sip').addEventListener('click',()=>sipInto('index',cup));
+pagesEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)sipInto(b.dataset.p,cup)});
 
 if(fine&&!still){
   document.addEventListener('pointermove',e=>{
