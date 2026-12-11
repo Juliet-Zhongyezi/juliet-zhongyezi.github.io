@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>钟知烨 作品集</title>
+<meta name="claude:search" content="一位 AI 产品经理（内容方向）的个人作品集网站，简约线条风格。首屏是一片会随鼠标弯曲、在点击处荡开波纹的细线，首屏飘着可以拨开的代码雪。往下是本人设计的 3D 打印模板（附线上链接）、桌面端游戏 Skill、封面 skill、一个奶茶主题网页设计作业、AIGC 短片和经历。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet, precise, a designer's sketchbook; the work is the only colour
+   IDEA a drafting sheet: hairlines, frames with corner ticks, outlined lettering
+   PICTURE a field of fine horizontal lines that bend around the cursor and ripple out from every click
+   COLOUR white paper, ink hairlines, one vermilion accent for the live line and actions; night is ink paper with pale lines
+   TYPE Noto Sans SC 300/700 + Instrument Sans, the name set in a hairline weight
+   LAYOUT laptop: name and intro left, a contents list right, line field full width beneath; phone: name, contents, field */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0d);--ink:light-dark(#111113,#efedea);--mute:light-dark(#66656b,#9d9ba1);--line:light-dark(#d9d7d3,#2c2c30);--hair:light-dark(#ecebe8,#1c1c1f);--red:#ff4a1c}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Instrument Sans","Noto Sans SC","PingFang SC",system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Noto Sans SC","Instrument Sans",sans-serif;margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);font-weight:300}
+h2 b{font-weight:700}
+h3{font-size:19px;font-weight:500}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mute);max-width:60ch}
+.nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:14px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav b{font:700 17px "Noto Sans SC",sans-serif;margin-right:auto}
+.nav a{text-decoration:none;font-size:15px;color:var(--mute);background:linear-gradient(var(--red),var(--red)) 0 100%/0 1px no-repeat;transition:background-size .3s,color .3s}
+.nav a:hover{color:var(--ink);background-size:100% 1px}
+.nav .cta{color:var(--red);border:1px solid var(--red);padding:6px 16px;border-radius:99px;background:none}
+.nav .cta:hover{background:var(--red);color:#fff}
+.hero{border-top:0;padding-bottom:0}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px 56px;align-items:end}
+.name{font-size:clamp(68px,11vw,150px);font-weight:300;line-height:.95;letter-spacing:-.03em;transition:color .4s}
+.name:hover{color:var(--red)}
+.role{font:300 clamp(20px,2.2vw,26px)/1.3 "Noto Sans SC",sans-serif;margin-top:16px}
+.role i{font-style:normal;color:var(--red)}
+.intro{font-size:17px;max-width:34em;margin-top:18px;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink)}
+.fig-n{padding:14px 0 16px;border-bottom:1px solid var(--line)}
+.fig-n:nth-child(odd){padding-right:16px;border-right:1px solid var(--line)}
+.fig-n:nth-child(even){padding-left:16px}
+.fig-n b{display:block;font:400 clamp(30px,3.4vw,44px)/1 "Instrument Sans",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.fig-n b i{font-style:normal;color:var(--red)}
+.fig-n span{font-size:14px;color:var(--mute)}
+.field{position:relative;height:clamp(260px,34vw,420px);margin-top:clamp(28px,4vw,48px);margin-inline:calc(-1*max(5vw,16px));border-top:1px solid var(--line);cursor:crosshair;touch-action:pan-y}
+.field canvas{position:absolute;inset:0;width:100%;height:100%}
+.frame{position:relative;border:1px solid var(--line);padding:10px;transition:border-color .3s}
+.frame::before,.frame::after{content:"";position:absolute;width:12px;height:12px;border:1px solid var(--ink);pointer-events:none;transition:border-color .3s,width .3s,height .3s}
+.frame::before{top:-4px;left:-4px;border-right:0;border-bottom:0}
+.frame::after{bottom:-4px;right:-4px;border-left:0;border-top:0}
+.frame img,.frame video{width:100%;aspect-ratio:16/10;object-fit:cover}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:36px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chips button,.more,.copy{font:400 15px "Noto Sans SC",sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.chips button:hover,.more:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+button:focus-visible,.card:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:36px 24px}
+.card{all:unset;cursor:zoom-in;display:block;perspective:900px}
+.card .frame{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,border-color .3s}
+.card:hover .frame,.card:focus-visible .frame{border-color:var(--red)}
+.card:hover .frame::before,.card:hover .frame::after{border-color:var(--red);width:32px;height:32px}
+.label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 2px 0}
+.label b{font:500 16px "Noto Sans SC",sans-serif}
+.label em{font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.label span{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.note{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:36px;font-size:13px;color:var(--mute)}
+.more[hidden]{display:none}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.ab figure{margin:0}
+.ab figcaption{display:flex;gap:10px;align-items:baseline;margin-top:14px;font-size:15px}
+.tag{font:500 13px "Instrument Sans",sans-serif;padding:1px 10px;border-radius:99px;border:1px solid var(--ink);white-space:nowrap}
+.tag.r{border-color:var(--red);color:var(--red)}
+.shelves{display:grid;gap:10px;margin-top:40px;padding-top:24px;border-top:1px dashed var(--line)}
+.shelf{display:grid;grid-template-columns:6em repeat(4,minmax(0,1fr));gap:10px;align-items:center}
+.shelf img{aspect-ratio:16/10;object-fit:cover;width:100%;border:1px solid var(--line)}
+.shelf span{font-size:14px;color:var(--mute)}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--ink)}
+.verdict div{padding:18px 20px 0 0}
+.verdict div+div{padding-left:20px;border-left:1px solid var(--line)}
+.verdict b{display:block;font:500 17px "Noto Sans SC",sans-serif;margin-bottom:6px}
+.verdict p{color:var(--mute);font-size:15px}
+.route{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.route li{position:relative;padding-right:14px}
+.route li::before{content:"";display:block;height:13px;width:13px;border-radius:50%;background:var(--bg);border:1px solid var(--ink);position:relative;z-index:1;margin-bottom:18px;transition:background .3s,border-color .3s}
+.route li::after{content:"";position:absolute;top:6px;left:13px;right:0;border-top:1px solid var(--ink)}
+.route li:last-child::after{display:none}
+.route li:hover::before{background:var(--red);border-color:var(--red)}
+.route b{display:block;font:500 17px "Noto Sans SC",sans-serif;margin-bottom:6px}
+.route p{font-size:14px;color:var(--mute)}
+.route .mine{display:inline-block;margin-top:10px;font-size:13px;color:var(--red);border-bottom:1px solid var(--red)}
+.film-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px 56px;align-items:start}
+.film-grid .frame video{aspect-ratio:16/9;background:#000}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:24px 0}
+.facts div{padding:14px 0}
+.facts b{display:block;font:400 28px "Instrument Sans",sans-serif;white-space:nowrap}
+.facts span{font-size:13px;color:var(--mute)}
+.dims{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dims span{border:1px solid var(--line);padding:4px 12px;border-radius:99px;font-size:14px}
+.film-grid h3{margin-top:28px}
+.film-grid ul{margin:10px 0 0;padding-left:1.1em;color:var(--mute)}
+.tl{margin-top:8px;border-top:1px solid var(--ink)}
+.tl article{display:grid;grid-template-columns:10em minmax(0,1fr) minmax(0,1.3fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.tl time{font-size:15px;color:var(--mute);white-space:nowrap}
+.tl h3 small{display:block;font:300 15px "Noto Sans SC",sans-serif;color:var(--mute);margin-top:4px}
+.tl p{font-size:15px;color:var(--mute)}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.skills b{display:block;font-weight:500;margin-bottom:6px}
+.skills p{font-size:15px;color:var(--mute)}
+.end h2{font-size:clamp(40px,7vw,88px);font-weight:300}
+.end p{margin-top:16px;color:var(--mute)}
+.end-row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:28px;padding-top:24px;border-top:1px solid var(--ink)}
+.mail{font:400 clamp(22px,2.6vw,32px) "Instrument Sans",sans-serif;overflow-wrap:anywhere}
+.copy{border-color:var(--red);color:var(--red)}
+.copy:hover{background:var(--red);color:#fff}
+footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.band{position:relative}
+.mark{position:absolute;top:20px;right:max(5vw,16px);width:28px;height:28px;color:var(--mute);pointer-events:none}
+.mark svg{width:100%;height:100%;overflow:visible}
+.coord{position:absolute;left:max(5vw,16px);top:12px;font:13px "JetBrains Mono",ui-monospace,monospace;color:var(--mute);background:var(--bg);padding:2px 6px;pointer-events:none;white-space:pre}
+.coord i{font-style:normal;color:var(--red)}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero>.wrap,.hero>.field{position:relative;z-index:1}
+.dock{position:fixed;bottom:16px;z-index:45;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;font:13px "JetBrains Mono",ui-monospace,monospace;transition:border-color .2s,color .2s}
+.dock:hover{border-color:var(--ink)}
+#snowBtn{left:16px}
+#snowBtn[aria-pressed=false]{color:var(--mute)}
+#snowBtn[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+#topBtn{right:16px}
+#topBtn svg{position:absolute;inset:-1px;width:44px;height:44px;transform:rotate(-90deg)}
+#topBtn .prog{stroke:var(--red);transition:stroke-dashoffset .1s linear}
+.clock{display:inline-flex;align-items:center;gap:8px;float:right}
+.clock svg{width:18px;height:18px}
+.toc{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.toc a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:17px;background:linear-gradient(var(--red),var(--red)) 0 100%/0 1px no-repeat;transition:background-size .4s,padding .3s}
+.toc a:hover{background-size:100% 1px;padding-left:10px}
+.toc em{font-style:normal;font-size:14px;color:var(--mute);white-space:nowrap}
+.toc a:hover em{color:var(--red)}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{display:block;perspective:900px}
+.zoom{all:unset;cursor:zoom-in;display:block}
+.zoom:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.go{display:inline-block;margin-top:12px;font-size:14px;color:var(--red);text-decoration:none;border-bottom:1px solid currentColor}
+.go:hover{color:var(--ink)}
+.label em{white-space:normal}
+.four .label{grid-template-columns:minmax(0,1fr)}
+.four .label em{order:-1}
+.desk{display:grid;gap:56px}
+.skill{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.skill:nth-child(even)>:first-child{order:2}
+.demo{margin:0}
+.demo figcaption{font-size:13px;color:var(--mute);margin-top:12px}
+.demo video{cursor:pointer}
+.skill h3{font-size:24px;font-weight:500}
+.skill h3 small{display:block;font:300 16px "Noto Sans SC",sans-serif;color:var(--mute);margin-top:6px}
+.skill-text>p{margin-top:14px;color:var(--mute);font-size:15px}
+.installs{border-top:1px solid var(--line);padding-top:12px}
+.installs b{font:400 30px "Instrument Sans",sans-serif;color:var(--ink);margin-right:6px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.wall img{width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.wall .zoom:hover img{border-color:var(--red);transform:translateY(-3px)}
+.note a{color:var(--red)}
+.sub{font-size:clamp(22px,2.4vw,28px);font-weight:300;margin:72px 0 10px;padding-top:28px;border-top:1px dashed var(--line)}
+.sub+.lead{margin-bottom:28px}
+.web-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px 56px;align-items:start}
+.browser{border:1px solid var(--ink)}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--ink);font-size:13px;color:var(--mute)}
+.bar i{width:9px;height:9px;border:1px solid var(--ink);border-radius:50%}
+.bar span{margin-left:10px}
+.view{height:clamp(360px,44vw,560px);overflow-y:auto;overscroll-behavior:contain}
+.view img{width:100%}
+.view:focus-visible{outline:2px solid var(--red)}
+.pages{display:grid;gap:8px;margin-top:24px}
+.pages button{all:unset;cursor:pointer;display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center;padding:8px;border:1px solid var(--line);transition:border-color .2s}
+.pages button:hover{border-color:var(--ink)}
+.pages button[aria-pressed=true]{border-color:var(--red)}
+.pages button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.pages img{width:88px;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--line)}
+.pages span{font-size:13px;color:var(--mute)}
+.pages b{display:block;font:500 15px "Noto Sans SC",sans-serif;color:var(--ink)}
+.end-row>span:first-child{font-size:15px;color:var(--mute)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+dialog{border:0;padding:0;background:transparent;max-width:min(1200px,94vw);width:100%}
+dialog::backdrop{background:color-mix(in srgb,var(--bg) 92%,transparent)}
+dialog .frame{background:var(--bg)}
+dialog .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:14px 4px 0;color:var(--ink)}
+dialog .cap span{color:var(--mute)}
+dialog .x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid #fff;background:rgba(0,0,0,.45);color:#fff;font-size:22px;cursor:pointer;z-index:1}
+@media (max-width:1000px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.web-grid,.skill{grid-template-columns:minmax(0,1fr)}.skill:nth-child(even)>:first-child{order:0}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}.route li:nth-child(3)::after{display:none}.tl article{grid-template-columns:minmax(0,1fr)}.film-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){.hero-top,.head,.ab,.verdict,.skills,.four{grid-template-columns:minmax(0,1fr)}.verdict div+div{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:16px}.nav a:not(.cta){display:none}}
+@media (max-width:600px){.hero-top{display:flex;flex-direction:column;align-items:stretch}.route{grid-template-columns:minmax(0,1fr)}.route li::after{display:none}.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}.shelf span{grid-column:1/-1}.facts b{font-size:22px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .frame{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<button class="dock" id="snowBtn" type="button" aria-pressed="true" aria-label="代码雪" title="代码雪">{ }</button>
+<button class="dock" id="topBtn" type="button" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="prog" cx="22" cy="22" r="21" fill="none" stroke-width="1.5"/></svg>↑</button>
+<nav class="nav">
+  <b>钟知烨</b>
+  <a href="#mine">网页端模板</a>
+  <a href="#desk">桌面端 Skill</a>
+  <a href="#covers">封面</a>
+  <a href="#web">网页设计</a>
+  <a href="#film">AIGC 短片</a>
+  <a href="#about">经历</a>
+</nav>
+
+<header class="band hero" id="hero">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap hero-top">
+    <div>
+      <h1 class="name" aria-label="钟知烨">钟知烨</h1>
+      <p class="role">AI 产品经理<i> / </i>内容方向</p>
+      <p class="intro">数字媒体艺术专业，现在在 Meshy 做 AI 内容：3D 打印模板、桌面端 skill 和模板封面。这里收的是我自己设计、亲手做过的东西。</p>
+    </div>
+    <ol class="toc" aria-label="作品目录">
+      <li><a href="#mine"><span>网页端模板</span><em>4 个</em></a></li>
+      <li><a href="#desk"><span>桌面端 Skill</span><em>3 个</em></a></li>
+      <li><a href="#covers"><span>封面 skill</span><em>全站</em></a></li>
+      <li><a href="#web"><span>网页设计 · 奶茶博物馆</span><em>5 页</em></a></li>
+      <li><a href="#film"><span>AIGC 短片</span><em>1′50″</em></a></li>
+    </ol>
+  </div>
+  <div class="field" id="field" aria-hidden="true"><canvas id="lines"></canvas><span class="coord" id="coord">x ----  y ----</span></div>
+</header>
+
+<section class="band" id="mine">
+  <div class="wrap">
+    <div class="head">
+      <h2>我设计的<b>网页端模板</b></h2>
+      <p class="lead">Meshy 官网上的 3D 打印模板：用户上传一张宠物照片，生成一件可以打印的摆件。从选题、写 skill 到试跑调效果，都是我做的。每张卡片都能直接打开线上模板试用。</p>
+    </div>
+    <div class="grid four" id="mineGrid"></div>
+  </div>
+</section>
+
+<section class="band" id="desk">
+  <div class="wrap">
+    <div class="head">
+      <h2>我设计的<b>桌面端 Skill</b></h2>
+      <p class="lead">上架在 Meshy 桌面端的 Skill 市场。两个是游戏：里面的角色、道具和场景都是 Meshy 生成的 3D 模型；一个是 3D 打印手办。</p>
+    </div>
+    <div class="desk" id="deskList"></div>
+    <p class="note">在 Meshy 桌面端的 Skill 市场搜索名称即可安装。安装数为 2026 年 12 月的截图数据。</p>
+  </div>
+</section>
+
+<section class="band" id="covers">
+  <div class="wrap">
+    <div class="head">
+      <h2>封面 <b>skill</b></h2>
+      <p class="lead">我搭的封面生成 skill：输入用户原图和生成的模型，一步出统一风格的封面，替代设计师逐张制作，覆盖 Meshy 全站模板。下面是它做出来的一部分封面，模板本身来自不同的同事。</p>
+    </div>
+    <div class="wall" id="wall"></div>
+    <p class="note"><a href="https://www.meshy.ai/templates" target="_blank" rel="noopener">在 Meshy 官网查看全部模板 ↗</a></p>
+
+    </div>
+  </div>
+</section>
+
+<section class="band" id="web">
+  <div class="wrap web-grid">
+    <div class="browser">
+      <div class="bar"><i></i><i></i><i></i><span id="webUrl">奶茶博物馆 / 首页</span></div>
+      <div class="view" id="webView" tabindex="0" aria-label="网页截图，可滚动"><img id="webImg" src="img/milktea/index-long.jpg" alt="奶茶博物馆首页整页截图"></div>
+    </div>
+    <div>
+      <h2>奶茶<b>博物馆</b></h2>
+      <p class="lead" style="margin-top:14px">课程期末设计作业：一个关于奶茶的小网站。“发现美味、记录生活、分享快乐”，用暖橙色和插画感的奶茶杯做主视觉，5 个页面。</p>
+      <div class="pages" id="pages" role="group" aria-label="切换页面"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="film">
+  <div class="wrap film-grid">
+    <div class="frame"><video controls preload="none" playsinline poster="media/tcamp-poster.jpg" src="media/tcamp-film.mp4"></video></div>
+    <div>
+      <h2>8 小时<br><b>一部水墨短片</b></h2>
+      <p class="lead" style="margin-top:14px">腾讯 Tcamp 黑客松 AI 创作营作品，我是项目负责人。</p>
+      <div class="facts">
+        <div><b>1′50″</b><span>成片时长</span></div>
+        <div><b>16</b><span>个镜头</span></div>
+        <div><b>+40%</b><span>单镜头产出效率</span></div>
+      </div>
+      <h3>工具怎么选</h3>
+      <p style="margin-top:8px;color:var(--mute)">横向实测 LibTV、即梦、豆包，按生成速度、指令理解、批量自动化、画质四个维度比较，最后选 LibTV，并把镜头拆开并行生成。</p>
+      <h3>我做了什么</h3>
+      <ul>
+        <li>拆解脚本、分镜、生成、剪辑、合成，排期并分工</li>
+        <li>带团队在 8 小时内交付，通过导师评审与放映互评</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="head">
+      <h2><b>经历</b></h2>
+      <p class="lead">哈尔滨工业大学（深圳）数字媒体艺术，2028 届。</p>
+    </div>
+    <div class="tl">
+      <article><time>2024.09 – 2028.06</time><h3>哈尔滨工业大学（深圳）<small>数字媒体艺术 · 学士</small></h3><p>设计与调研分析、用户体验度量、人机工程学、网站与网络程序设计、交互设计。</p></article>
+      <article><time>2026.09 – 2026.10</time><h3>腾讯 Tcamp 黑客松<small>AI 创作营 · 项目负责人</small></h3><p>AIGC 视频工具选型与并行工作流，8 小时交付 16 个镜头的创意短片。</p></article>
+      <article><time>2026.09 – 至今</time><h3>Meshy<small>AI 产品经理实习</small></h3><p>3D 打印模板和 Agent 迭代：网页端模板与桌面端 skill、封面生成 skill、模板两级评测与供给流水线；借助 AI coding 独立提交 PR。</p></article>
+      <article><time>2026.02 – 2026.06</time><h3>得物<small>AI 产品经理实习</small></h3><p>Data Agent 问数平台：badcase 归因、RAG 知识库、300+ 分层评测集；用 Figma 完成历史记录、反馈、收藏、模型管理等模块原型与 PRD。</p></article>
+    </div>
+    <div class="end-row" id="contact">
+      <span>联系</span>
+      <span class="mail" id="mail">zhiye_zhong@163.com</span>
+      <button class="copy" id="copy" type="button">复制邮箱</button>
+    </div>
+  </div>
+</section>
+<footer><span class="clock" aria-label="深圳当前时间"><svg viewBox="-10 -10 20 20" aria-hidden="true"><circle r="9" fill="none" stroke="currentColor"/><line id="hh" y2="-5" stroke="currentColor"/><line id="mm" y2="-7.5" stroke="#ff4a1c"/></svg><span id="clockText">深圳</span></span>© 2026 钟知烨 · 模板、skill 与封面来自 Meshy</footer>
+
+<dialog id="box" aria-label="大图">
+  <button class="x" type="button" id="close" aria-label="关闭">×</button>
+  <div class="frame"><img id="boxImg" alt=""></div>
+  <div class="cap"><b id="boxTitle"></b><span id="boxText"></span></div>
+</dialog>
+
+<script>
+{
+const T='https://www.meshy.ai/templates/';
+const mine=[
+  ['angel-cat','天使猫','Pet Trick or Treat Blindbox · 天使阵营','宠物照片变成万圣节盲盒手办，随机抽到天使或恶魔阵营，还有稀有和隐藏款。','pet-trick-or-treat-blindbox'],
+  ['chihuahua-devil','小恶魔吉娃娃','Pet Trick or Treat Blindbox · 恶魔阵营','同一个盲盒模板的另一面：犄角、小叉子和南瓜底座。','pet-trick-or-treat-blindbox'],
+  ['pet-devil','幽灵斗篷宠物','Ghost Devil Pet','白色幽灵斗篷、红色小角和一对蝙蝠翅膀。','ghost-devil-pet'],
+  ['pumpkin-pet','南瓜女巫宠物','Pet Pumpkin Witch','戴着女巫帽，从南瓜灯里探出头的节日摆件。','pet-pumpkin-witch']
+];
+const desk=[
+  ['skyisle','Auto Battler · Skyisle Tactics','浮岛棋战','258','类金铲铲的单人自走棋。英雄、武器、狐灵和浮岛场景全是 Meshy 生成的 3D 模型，6 个英雄都绑了骨，带待机、移动、攻击、施法、受击、阵亡、胜利 7 个动作。玩家还能上传一张图（自己、宠物或手绘），锻造成自定义英雄加入战斗。',['自走棋','three.js','自定义英雄']],
+  ['island','Cozy Farm Sim · My Little Island','我的小小岛','159','治愈系小岛农场游戏。主角、6 位岛民、作物和装饰都能换成用户自己的内容：上传自己、宠物或家人的照片，就成了岛上会走会跑的 3D 角色。成品打包成一个离线 HTML，发给朋友就能玩。',['模拟经营','个性化','离线 HTML']],
+  ['knit','Knitted Christmas Reindeer Figure','针织驯鹿手办','215','把宠物照片做成针织质感的圣诞驯鹿手办，保留毛色和花纹；鹿角、眼睛和鼻子是单独的零件，可以双色打印后拼装。',['3D 打印','圣诞','宠物'],'knitted-pet-reindeer']
+];
+const wall=['pet-memorial','pixel-block-pal','lowpoly-buddy','storybook-asset','creature-totem','fridge-magnet','chibi-figure','brick-figure','graduation','chess-piece','goblin-me','vinyl-figure','marble-me','gym-trophy','inside-joke','egg-toy','me-big-pet','me-my-pet','wedding-topper','first-home','mini-landmark'];
+const pages=[['index','首页','六个入口，今日搭配、本周榜单和最新资讯'],['map','奶茶地图图鉴','深圳各区门店分布，点开看地址和近期活动'],['news','最新资讯','品牌联名和新品上市，按类型筛选'],['pairing','今日搭配','用户分享的隐藏喝法'],['ranking','本周最好喝 TOP10','投票榜单、趋势图和评论互动']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(pointer: fine)').matches;
+const ink=()=>getComputedStyle(document.body).color;
+const RED='#ff4a1c';
+
+document.getElementById('mineGrid').innerHTML=mine.map(w=>`<article class="card"><button class="zoom" type="button" data-src="img/${w[0]}.jpg" data-title="${esc(w[1])}" data-text="${esc(w[2])}"><div class="frame"><img src="img/${w[0]}.jpg" alt="${esc(w[1])}模板封面" loading="lazy"></div></button><div class="label"><b>${esc(w[1])}</b><em>${esc(w[2])}</em><span>${esc(w[3])}</span></div><a class="go" href="${T+w[4]}" target="_blank" rel="noopener">在 Meshy 打开 ↗</a></article>`).join('');
+const demos={skyisle:'开局、上阵、自动对战',island:'选形象、村长开场、逛小岛、商店和岛民名册'};
+document.getElementById('deskList').innerHTML=desk.map(d=>`<article class="skill">${demos[d[0]]?`<figure class="demo"><div class="frame"><video src="media/${d[0]}-demo.mp4" poster="media/${d[0]}-poster.jpg" muted loop playsinline preload="metadata" aria-label="${esc(d[1])}游戏实录"></video></div><figcaption>游戏实录 · ${demos[d[0]]}</figcaption></figure>`:`<button class="zoom card" type="button" data-src="img/skills/${d[0]}.jpg" data-title="${esc(d[1])}" data-text="${esc(d[2])}"><div class="frame"><img src="img/skills/${d[0]}.jpg" alt="${esc(d[1])}封面" loading="lazy"></div></button>`}<div class="skill-text"><h3>${esc(d[1])}<small>${esc(d[2])}</small></h3><p>${esc(d[4])}</p><div class="dims">${d[5].map(t=>`<span>${esc(t)}</span>`).join('')}</div><p class="installs"><b>${d[3]}</b> 人安装</p>${d[6]?`<a class="go" href="${T+d[6]}" target="_blank" rel="noopener">网页版也已上线，在 Meshy 打开 ↗</a>`:''}</div></article>`).join('');
+document.getElementById('wall').innerHTML=wall.map(k=>`<button class="zoom" type="button" data-src="img/${k}.jpg" data-title="封面" data-text="由封面 skill 生成"><img src="img/${k}.jpg" alt="模板封面" loading="lazy"></button>`).join('');
+
+const vids=[...document.querySelectorAll('.demo video')];
+const vio=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(still)continue;if(e.isIntersecting){const p=v.play();if(p)p.catch(()=>{v.controls=true})}else v.pause()}},{threshold:.4});
+for(const v of vids){if(still)v.controls=true;vio.observe(v);v.addEventListener('click',()=>{v.paused?v.play():v.pause()})}
+const webImg=document.getElementById('webImg'),webView=document.getElementById('webView'),webUrl=document.getElementById('webUrl'),pagesEl=document.getElementById('pages');
+let page='index';
+const renderPages=()=>{pagesEl.innerHTML=pages.map(p=>`<button type="button" data-p="${p[0]}" aria-pressed="${p[0]===page}"><img src="img/milktea/${p[0]}.jpg" alt="" loading="lazy"><span><b>${esc(p[1])}</b>${esc(p[2])}</span></button>`).join('')};
+renderPages();
+pagesEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;page=b.dataset.p;const p=pages.find(x=>x[0]===page);webImg.src=`img/milktea/${page}-long.jpg`;webImg.alt=`奶茶博物馆${p[1]}页面截图`;webUrl.textContent=`奶茶博物馆 / ${p[1]}`;webView.scrollTop=0;renderPages()});
+
+if(fine&&!still){
+  document.addEventListener('pointermove',e=>{
+    const c=e.target.closest('.card');if(!c)return;
+    const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.setProperty('--ry',(x*8).toFixed(2)+'deg');c.style.setProperty('--rx',(-y*8).toFixed(2)+'deg');
+  });
+  document.addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget)){c.style.removeProperty('--rx');c.style.removeProperty('--ry')}});
+}
+
+const box=document.getElementById('box');
+document.addEventListener('click',e=>{
+  const z=e.target.closest('.zoom');if(!z)return;
+  const im=document.getElementById('boxImg');
+  im.src=z.dataset.src;im.alt=z.dataset.title;
+  document.getElementById('boxTitle').textContent=z.dataset.title;
+  document.getElementById('boxText').textContent=z.dataset.text;
+  if(box.showModal)box.showModal();
+});
+document.getElementById('close').addEventListener('click',()=>box.close());
+box.addEventListener('click',e=>{if(e.target===box)box.close()});
+
+const copy=document.getElementById('copy');
+copy.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById('mail').textContent);copy.textContent='已复制'}
+  catch(err){copy.textContent='请手动复制'}
+  setTimeout(()=>{copy.textContent='复制邮箱'},2000);
+});
+
+const field=document.getElementById('field');
+const cv=document.getElementById('lines');
+const ctx=cv.getContext('2d');
+let W=0,H=0,dpr=1,running=false;
+const ptr={x:-999,y:-999,on:false,sx:-999,sy:-999};
+const waves=[];
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);W=field.clientWidth;H=field.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);drawLines(performance.now())};
+const drawLines=t=>{
+  ctx.clearRect(0,0,W,H);
+  const gap=W<520?14:16,rows=Math.floor((H-24)/gap),step=W<520?10:8,R=140,col=ink();
+  ptr.sx+=(ptr.x-ptr.sx)*.18;ptr.sy+=(ptr.y-ptr.sy)*.18;
+  for(let i=0;i<rows;i++){
+    const y0=18+i*gap;
+    let near=0;
+    ctx.beginPath();
+    for(let x=0;x<=W+step;x+=step){
+      let dy=0;
+      if(ptr.on){const dx=x-ptr.sx,dd=y0-ptr.sy,d2=dx*dx+dd*dd;const f=Math.exp(-d2/(R*R));dy+=Math.sign(dd||1)*f*34;near=Math.max(near,f)}
+      for(const w of waves){const age=(t-w.t)/1000,d=Math.hypot(x-w.x,y0-w.y),front=age*360;const k=d-front;if(k<0&&k>-220){dy+=Math.sin(k/22)*14*Math.exp(-age*1.4)*Math.exp(k/220)}}
+      x===0?ctx.moveTo(x,y0+dy):ctx.lineTo(x,y0+dy);
+    }
+    ctx.strokeStyle=near>.35?RED:col;
+    ctx.globalAlpha=near>.35?.9:.34+near*.5;
+    ctx.lineWidth=1;ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+  for(let i=waves.length-1;i>=0;i--){if(t-waves[i].t>3000)waves.splice(i,1)}
+};
+const loop=t=>{drawLines(t);const settling=Math.abs(ptr.x-ptr.sx)+Math.abs(ptr.y-ptr.sy)>.5;if(waves.length||settling){requestAnimationFrame(loop)}else running=false};
+const kick=()=>{if(still){drawLines(performance.now());return}if(!running){running=true;requestAnimationFrame(loop)}};
+const coord=document.getElementById('coord');
+const pad=n=>String(Math.max(0,Math.round(n))).padStart(4,'0');
+field.addEventListener('pointermove',e=>{const r=field.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top;coord.innerHTML=`x <i>${pad(ptr.x)}</i>  y <i>${pad(ptr.y)}</i>`;if(!ptr.on){ptr.sx=ptr.x;ptr.sy=ptr.y}ptr.on=true;kick()});
+field.addEventListener('pointerleave',()=>{coord.textContent='x ----  y ----';ptr.on=false;ptr.x=ptr.y=-999;kick()});
+field.addEventListener('pointerdown',e=>{const r=field.getBoundingClientRect();waves.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now()});if(waves.length>6)waves.shift();kick()});
+const ro=new ResizeObserver(size);ro.observe(field);
+setTimeout(()=>{if(!still&&W){waves.push({x:W*.62,y:H*.5,t:performance.now()});kick()}},500);
+
+const fx=document.getElementById('fx');
+const fc=fx.getContext('2d');
+const rings=[];
+let fxRun=false;
+const fxSize=()=>{const d=Math.min(devicePixelRatio||1,2);fx.width=innerWidth*d;fx.height=innerHeight*d;fc.setTransform(d,0,0,d,0,0)};
+fxSize();addEventListener('resize',fxSize);
+const fxLoop=t=>{
+  fc.clearRect(0,0,innerWidth,innerHeight);
+  for(let i=rings.length-1;i>=0;i--){
+    const g=rings[i],a=(t-g.t)/900;
+    if(a>=1){rings.splice(i,1);continue}
+    const e=1-(1-a)**3;
+    fc.globalAlpha=1-a;fc.strokeStyle=RED;fc.lineWidth=1;
+    fc.beginPath();fc.arc(g.x,g.y,6+e*46,0,Math.PI*2);fc.stroke();
+    fc.beginPath();fc.moveTo(g.x-10-e*20,g.y);fc.lineTo(g.x-4,g.y);fc.moveTo(g.x+4,g.y);fc.lineTo(g.x+10+e*20,g.y);fc.moveTo(g.x,g.y-10-e*20);fc.lineTo(g.x,g.y-4);fc.moveTo(g.x,g.y+4);fc.lineTo(g.x,g.y+10+e*20);fc.stroke();
+  }
+  fc.globalAlpha=1;
+  if(rings.length)requestAnimationFrame(fxLoop);else{fxRun=false;fc.clearRect(0,0,innerWidth,innerHeight)}
+};
+if(!still)document.addEventListener('pointerdown',e=>{if(field.contains(e.target))return;rings.push({x:e.clientX,y:e.clientY,t:performance.now()});if(!fxRun){fxRun=true;requestAnimationFrame(fxLoop)}});
+const nameEl=document.querySelector('.name');
+const realName=nameEl.textContent;
+const FW='０１｛｝＜＞／＝；＃＊［］';
+let decoding=false;
+const decode=()=>{
+  if(still||decoding)return;decoding=true;let f=0;
+  const id=setInterval(()=>{f++;nameEl.textContent=[...realName].map((c,i)=>f>5+i*5?c:FW[Math.random()*FW.length|0]).join('');if(f>5+realName.length*5){clearInterval(id);nameEl.textContent=realName;decoding=false}},45);
+};
+nameEl.addEventListener('pointerenter',decode);
+setTimeout(decode,350);
+
+let mx=-999,my=-999,markQueued=false;
+const marks=[...document.querySelectorAll('.band:not(.hero)')].map(b=>{const m=document.createElement('span');m.className='mark';m.setAttribute('aria-hidden','true');m.innerHTML='<svg viewBox="-14 -14 28 28"><circle r="13" fill="none" stroke="currentColor"/><line x2="10" stroke="#ff4a1c"/><circle r="1.6" fill="currentColor"/></svg>';b.appendChild(m);return m});
+const aimMarks=()=>{markQueued=false;for(const m of marks){const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const a=Math.atan2(my-(r.top+r.height/2),mx-(r.left+r.width/2))*180/Math.PI;m.querySelector('line').setAttribute('transform',`rotate(${a.toFixed(1)})`)}};
+if(fine)document.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!markQueued){markQueued=true;requestAnimationFrame(aimMarks)}});
+
+const topBtn=document.getElementById('topBtn');
+const prog=topBtn.querySelector('.prog');
+const C=2*Math.PI*21;
+prog.style.strokeDasharray=C;
+const onScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;const k=max>0?scrollY/max:0;prog.style.strokeDashoffset=C*(1-k);topBtn.style.opacity=scrollY>200?1:0;topBtn.style.pointerEvents=scrollY>200?'auto':'none'};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:still?'auto':'smooth'}));
+
+const tick=()=>{
+  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  const h=+parts.find(p=>p.type==='hour').value%24,m=+parts.find(p=>p.type==='minute').value;
+  document.getElementById('hh').setAttribute('transform',`rotate(${(h%12)*30+m/2})`);
+  document.getElementById('mm').setAttribute('transform',`rotate(${m*6})`);
+  document.getElementById('clockText').textContent=`深圳 ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+};
+tick();setInterval(tick,30000);
+
+const sc=document.getElementById('snow');
+const sx=sc.getContext('2d');
+const snowBtn=document.getElementById('snowBtn');
+const GLY=['0','1','{','}','<','/>',';','=>','()','[]','#','*','fn','if','3D','.glb','01','</>','&&','++','::'];
+let SW=0,SH=0,flakes=[],base=0,snowOn=!still,snowRun=false;
+try{if(localStorage.getItem('pf-snow')==='off')snowOn=false}catch(e){}
+const flake=top=>({x:Math.random()*SW,y:top?-20-Math.random()*SH*.3:Math.random()*SH,vx:0,vy:.3+Math.random()*.5,term:.3+Math.random()*.5,sw:Math.random()*6.28,g:GLY[Math.random()*GLY.length|0],s:12+Math.random()*4|0,a:.14+Math.random()*.18,life:0});
+const hero=document.getElementById('hero');
+let heroVisible=true;
+const snowSize=()=>{const d=Math.min(devicePixelRatio||1,2);SW=hero.clientWidth;SH=hero.clientHeight;sc.width=SW*d;sc.height=SH*d;sx.setTransform(d,0,0,d,0,0);base=Math.round(Math.min(70,SW*SH/20000));while(flakes.length<base)flakes.push(flake(false))};
+snowSize();const snowRo=new ResizeObserver(snowSize);snowRo.observe(hero);
+const snowIo=new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;startSnow()});
+const snowLoop=()=>{
+  if(!snowOn||document.hidden||!heroVisible){snowRun=false;sx.clearRect(0,0,SW,SH);return}
+  sx.clearRect(0,0,SW,SH);
+  const col=ink();
+  const hr=hero.getBoundingClientRect(),lx=mx-hr.left,ly=my-hr.top;
+  for(let i=flakes.length-1;i>=0;i--){
+    const f=flakes[i];
+    f.sw+=.012;f.vx*=.95;f.vy+=(f.term-f.vy)*.04;
+    f.x+=f.vx+Math.sin(f.sw)*.25;f.y+=f.vy;
+    let hot=false;
+    const dx=f.x-lx,dy=f.y-ly,d=Math.hypot(dx,dy);
+    if(d<90&&d>0){const k=(1-d/90)*1.6;f.x+=dx/d*k;f.y+=dy/d*k;hot=d<60}
+    if(f.y>SH+20||f.x<-40||f.x>SW+40){if(flakes.length>base){flakes.splice(i,1);continue}Object.assign(f,flake(true))}
+    sx.font=`${f.s}px "JetBrains Mono",ui-monospace,monospace`;
+    sx.fillStyle=hot||f.life>0?RED:col;
+    sx.globalAlpha=hot?.85:f.life>0?Math.max(f.a,f.life):f.a;
+    if(f.life>0)f.life-=.006;
+    sx.fillText(f.g,f.x,f.y);
+  }
+  sx.globalAlpha=1;
+  requestAnimationFrame(snowLoop);
+};
+const startSnow=()=>{snowBtn.setAttribute('aria-pressed',String(snowOn));if(snowOn&&heroVisible&&!snowRun){snowRun=true;requestAnimationFrame(snowLoop)}};
+snowBtn.addEventListener('click',()=>{snowOn=!snowOn;try{localStorage.setItem('pf-snow',snowOn?'on':'off')}catch(e){}startSnow()});
+document.addEventListener('visibilitychange',startSnow);
+if(!fine)document.addEventListener('pointerdown',e=>{mx=e.clientX;my=e.clientY;setTimeout(()=>{mx=my=-999},400)});
+document.addEventListener('pointerdown',e=>{
+  if(!snowOn||!hero.contains(e.target)||e.target.closest('button,a'))return;
+  const hr=hero.getBoundingClientRect();
+  for(let i=0;i<12;i++){const a=Math.PI*2*i/12+Math.random()*.3,v=2.5+Math.random()*2.5;flakes.push({...flake(false),x:e.clientX-hr.left,y:e.clientY-hr.top,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,life:.9})}
+  startSnow();
+});
+snowIo.observe(hero);
+startSnow();
+}
+</script>
+</body>
+</html>
