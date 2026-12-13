@@ -39,19 +39,10 @@ p{margin:0}
 .nav .cta:hover{background:var(--red);color:#fff}
 .hero{border-top:0;padding-bottom:0}
 .hero-top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px 56px;align-items:end}
-.name{font-size:clamp(68px,11vw,150px);font-weight:300;line-height:.95;letter-spacing:-.03em;margin-top:44px;cursor:default;user-select:none}
-.ch{display:inline-block;position:relative;transition:color .3s;will-change:transform}
-.ch::before{content:"";position:absolute;inset:.06em -.02em -.04em;border:1px dashed var(--mute);opacity:0;transition:opacity .25s;pointer-events:none}
-.ch::after{content:attr(data-py) "  " attr(data-note);position:absolute;left:50%;bottom:calc(100% + 2px);padding:0 0 22px 8px;border-left:1px solid var(--red);font:400 12px/1.2 "JetBrains Mono","Noto Sans SC",monospace;letter-spacing:0;white-space:pre;color:var(--mute);opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
-.ch:hover{color:var(--red)}
-.ch:hover::before,.ch:hover::after{opacity:1;transform:none}
-.name.pressed .ch{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.name{font-size:clamp(68px,11vw,150px);font-weight:300;line-height:.95;letter-spacing:-.03em;transition:color .4s}
+.name:hover{color:var(--red)}
 .role{font:300 clamp(20px,2.2vw,26px)/1.3 "Noto Sans SC",sans-serif;margin-top:16px}
-.slash{all:unset;display:inline-block;color:var(--red);padding:0 .35em;cursor:pointer;transform:rotate(var(--r,0deg));transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
-.slash:hover{transform:scale(1.35) rotate(var(--r,0deg))}
-.slash:focus-visible{outline:1px solid var(--red);outline-offset:2px}
-#roleTail{display:inline-block;min-width:4em}
-::selection{background:var(--red);color:#fff}
+.role i{font-style:normal;color:var(--red)}
 .intro{font-size:17px;max-width:34em;margin-top:18px;color:var(--mute)}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink)}
 .fig-n{padding:14px 0 16px;border-bottom:1px solid var(--line)}
@@ -273,8 +264,8 @@ dialog .x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-ra
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="wrap hero-top">
     <div>
-      <h1 class="name" aria-label="钟知烨"><span class="ch" data-py="zhōng" data-note="姓，钟表的钟" aria-hidden="true">钟</span><span class="ch" data-py="zhī" data-note="知道的知" aria-hidden="true">知</span><span class="ch" data-py="yè" data-note="火光明亮的样子" aria-hidden="true">烨</span></h1>
-      <p class="role">AI 产品经理<button class="slash" id="slash" type="button" aria-label="换一个标签" title="点我换一个">/</button><span id="roleTail" aria-live="polite">内容方向</span></p>
+      <h1 class="name" aria-label="钟知烨">钟知烨</h1>
+      <p class="role">AI 产品经理<i> / </i>内容方向</p>
       <p class="intro">数字媒体艺术专业，现在在 Meshy 做 AI 内容：3D 打印模板、桌面端 skill 和模板封面。这里收的是我自己设计、亲手做过的东西。</p>
     </div>
     <ol class="toc" aria-label="作品目录">
@@ -561,41 +552,16 @@ const fxLoop=t=>{
   if(rings.length)requestAnimationFrame(fxLoop);else{fxRun=false;fc.clearRect(0,0,innerWidth,innerHeight)}
 };
 if(!still)document.addEventListener('pointerdown',e=>{if(field.contains(e.target))return;rings.push({x:e.clientX,y:e.clientY,t:performance.now()});if(!fxRun){fxRun=true;requestAnimationFrame(fxLoop)}});
-const nameEl=document.querySelector('.name'),chars=[...nameEl.querySelectorAll('.ch')],realChars=chars.map(c=>c.textContent);
+const nameEl=document.querySelector('.name');
+const realName=nameEl.textContent;
 const FW='０１｛｝＜＞／＝；＃＊［］';
 let decoding=false;
 const decode=()=>{
   if(still||decoding)return;decoding=true;let f=0;
-  const id=setInterval(()=>{f++;chars.forEach((c,i)=>{c.textContent=f>5+i*5?realChars[i]:FW[Math.random()*FW.length|0]});if(f>5+chars.length*5){clearInterval(id);decoding=false}},45);
+  const id=setInterval(()=>{f++;nameEl.textContent=[...realName].map((c,i)=>f>5+i*5?c:FW[Math.random()*FW.length|0]).join('');if(f>5+realName.length*5){clearInterval(id);nameEl.textContent=realName;decoding=false}},45);
 };
+nameEl.addEventListener('pointerenter',decode);
 setTimeout(decode,350);
-/* the name leans toward the cursor; a click scatters it and lets it spring back */
-let nameQueued=false,nameX=-999,nameY=-999;
-const leanName=()=>{nameQueued=false;for(const c of chars){if(c.dataset.kick)continue;const r=c.getBoundingClientRect(),dx=nameX-(r.left+r.width/2),dy=nameY-(r.top+r.height/2),d=Math.hypot(dx,dy),k=Math.max(0,1-d/320);c.style.transform=k?`translate(${dx/d*k*10}px,${dy/d*k*10}px) rotate(${dx/d*k*4}deg)`:''}};
-if(!still){
-  document.getElementById('hero').addEventListener('pointermove',e=>{nameX=e.clientX;nameY=e.clientY;if(!nameQueued){nameQueued=true;requestAnimationFrame(leanName)}});
-  document.getElementById('hero').addEventListener('pointerleave',()=>{nameX=nameY=-999;requestAnimationFrame(leanName)});
-  nameEl.addEventListener('click',()=>{
-    nameEl.classList.add('pressed');
-    chars.forEach(c=>{c.dataset.kick='1';c.style.transform=`translate(${(Math.random()-.5)*60}px,${-20-Math.random()*50}px) rotate(${(Math.random()-.5)*50}deg)`});
-    setTimeout(()=>{chars.forEach(c=>{delete c.dataset.kick;c.style.transform=''});decode()},260);
-    setTimeout(()=>nameEl.classList.remove('pressed'),900);
-  });
-}
-/* the slash in the role line deals a new tag on every click */
-const tails=['内容方向','也做 3D 打印','也剪 AIGC 短片','也写 prompt','数字媒体艺术','奶茶重度用户','正在找工作'];
-const slash=document.getElementById('slash'),roleTail=document.getElementById('roleTail');
-let tailAt=0,turns=0;
-slash.addEventListener('click',()=>{
-  tailAt=(tailAt+1)%tails.length;turns+=180;slash.style.setProperty('--r',turns+'deg');
-  const next=tails[tailAt];
-  if(still){roleTail.textContent=next;return}
-  let f=0;const id=setInterval(()=>{f++;roleTail.textContent=[...next].map((c,i)=>c===' '||f>2+i*2?c:FW[Math.random()*FW.length|0]).join('');if(f>2+next.length*2){clearInterval(id);roleTail.textContent=next}},40);
-});
-/* the tab title calls you back; the console says hi to whoever opens it */
-const pageTitle=document.title;
-document.addEventListener('visibilitychange',()=>{document.title=document.hidden?'（ ・∀・）作品还没看完哦':pageTitle});
-console.log('%c钟知烨%c 你好，愿意打开控制台的你一定也爱细节。\n页面是纯手写 HTML / CSS / JS，没有框架。聊聊？ zhiye_zhong@163.com','font:300 28px "Noto Sans SC";color:#ff4a1c','font:13px/1.6 monospace;color:#888');
 
 let mx=-999,my=-999,markQueued=false;
 const marks=[...document.querySelectorAll('.band:not(.hero)')].map(b=>{const m=document.createElement('span');m.className='mark';m.setAttribute('aria-hidden','true');m.innerHTML='<svg viewBox="-14 -14 28 28"><circle r="13" fill="none" stroke="currentColor"/><line x2="10" stroke="#ff4a1c"/><circle r="1.6" fill="currentColor"/></svg>';b.appendChild(m);return m});
