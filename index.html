@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>钟知烨 作品集</title>
-<meta name="claude:search" content="一位 AI 产品经理（内容方向）的个人作品集网站，简约线条风格。首屏是一片会随鼠标弯曲、在点击处荡开波纹的细线，首屏飘着可以拨开的代码雪；按住奶茶杯能吸一口，喝完会顺着吸管被吸进去，眨眼后站在奶茶博物馆里。往下是本人设计的 3D 打印模板（附线上链接）、桌面端游戏 Skill、封面 skill、一个奶茶主题网页设计作业、AIGC 短片和经历。">
+<meta name="claude:search" content="一位 AI 产品经理（内容方向）的个人作品集网站，简约线条风格。首屏是一片会随鼠标弯曲、在点击处荡开波纹的细线，首屏飘着可以拨开的代码雪，点奶茶杯会被吸进奶茶、眨眼后看到一个奶茶主题网站。往下是本人设计的 3D 打印模板（附线上链接）、桌面端游戏 Skill、封面 skill、一个奶茶主题网页设计作业、AIGC 短片和经历。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -188,12 +188,23 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
 .pages span{font-size:13px;color:var(--mute)}
 .pages b{display:block;font:500 15px "Noto Sans SC",sans-serif;color:var(--ink)}
 .end-row>span:first-child{font-size:15px;color:var(--mute)}
-.cupbox{margin:0;max-width:440px;width:100%;justify-self:center}
-.cup{all:unset;display:block;width:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.cup:active{cursor:grabbing}
+.cup{all:unset;cursor:pointer;display:block;max-width:420px;width:100%;margin:0 auto}
 .cup:focus-visible{outline:2px solid var(--red);outline-offset:6px}
-.cup canvas{display:block;width:100%;aspect-ratio:400/470}
-.cup-hint{text-align:center;font-size:13px;color:var(--mute);margin-top:8px;font-variant-numeric:tabular-nums;min-height:1.5em}
+.cup svg{width:100%;height:auto;overflow:visible}
+.cup .glass{fill:none;stroke:var(--ink);stroke-width:1.5}
+.cup .lid{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.cup .shine{stroke:var(--ink);stroke-width:1;opacity:.25}
+.cup .straw rect{fill:var(--bg);stroke:var(--red);stroke-width:1.5}
+.cup .straw{transition:transform .4s}
+.cup:hover .straw{transform:translateY(-10px)}
+.cup .wave{fill:#e8cba6;animation:wave 3.2s linear infinite}
+.cup .tea{transition:transform 1s cubic-bezier(.5,0,.8,.4)}
+.cup.sipping .tea{transform:translateY(240px)}
+.cup .pearl{fill:#3b2a20;animation:bob 2.4s ease-in-out infinite;animation-delay:var(--d);transform-box:fill-box}
+.cup:hover .pearl{animation-duration:.9s}
+.cup.sipping .pearl{transform:translateY(-60px);transition:transform .8s}
+@keyframes wave{to{transform:translateX(200px)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
 .sip{font:500 16px "Noto Sans SC",sans-serif;min-height:48px;padding:0 24px;margin-top:24px;border-radius:99px;border:1px solid var(--red);background:transparent;color:var(--red);cursor:pointer;transition:background .2s,color .2s}
 .sip:hover{background:var(--red);color:#fff}
 .dive{position:fixed;inset:0;z-index:70;pointer-events:none}
@@ -210,8 +221,7 @@ footer{padding:20px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1p
 .tea-site[hidden],.dive[hidden],.lids[hidden]{display:none}
 .tea-site{position:fixed;inset:0;z-index:75;display:flex;flex-direction:column;background:#fff6ec}
 .tea-site.waking .tea-view img{animation:wake 1.5s ease-out}
-.tea-site{clip-path:circle(150% at var(--ox,50%) var(--oy,50%))}
-.tea-site.leaving{clip-path:circle(0 at var(--ox,50%) var(--oy,50%));transition:clip-path .6s cubic-bezier(.6,0,.9,.5)}
+.tea-site.leaving{opacity:0;transform:scale(.97);transition:opacity .35s,transform .35s}
 @keyframes wake{0%{filter:blur(12px);transform:scale(1.06)}45%{filter:blur(6px)}100%{filter:blur(0);transform:scale(1)}}
 .tea-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px max(3vw,14px);background:#f08a4b;color:#fff}
 .tea-bar b{font:700 17px "Noto Sans SC",sans-serif}
@@ -305,10 +315,19 @@ dialog .x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-ra
 
 <section class="band" id="web">
   <div class="wrap web-grid">
-    <figure class="cupbox">
-      <button class="cup" id="cup" type="button" aria-label="按住吸一口，喝完进入奶茶博物馆"><canvas id="cupCv"></canvas></button>
-      <figcaption class="cup-hint" id="cupHint">按住杯子，吸一口 · 喝完就进去了</figcaption>
-    </figure>
+    <button class="cup" id="cup" type="button" aria-label="进入奶茶博物馆">
+      <svg viewBox="0 0 400 430" aria-hidden="true">
+        <defs><clipPath id="cupIn"><path d="M108 112 L292 112 L268 398 Q200 410 132 398 Z"/></clipPath></defs>
+        <g clip-path="url(#cupIn)">
+          <g class="tea"><path class="wave" d="M-400 170 q50 -14 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 V440 H-400 Z"/></g>
+          <g class="pearls"><circle class="pearl" cx="150" cy="360" r="13" style="--d:0s"/><circle class="pearl" cx="178" cy="368" r="12" style="--d:0.3s"/><circle class="pearl" cx="206" cy="362" r="13" style="--d:0.6s"/><circle class="pearl" cx="234" cy="368" r="12" style="--d:0.15s"/><circle class="pearl" cx="258" cy="358" r="12" style="--d:0.45s"/><circle class="pearl" cx="164" cy="336" r="12" style="--d:0.75s"/><circle class="pearl" cx="192" cy="340" r="13" style="--d:0.2s"/><circle class="pearl" cx="222" cy="338" r="12" style="--d:0.5s"/><circle class="pearl" cx="248" cy="334" r="11" style="--d:0.9s"/><circle class="pearl" cx="178" cy="314" r="11" style="--d:0.35s"/><circle class="pearl" cx="208" cy="316" r="12" style="--d:0.65s"/><circle class="pearl" cx="236" cy="312" r="11" style="--d:0.05s"/></g>
+        </g>
+        <path class="glass" d="M100 100 L300 100 L270 402 Q200 416 130 402 Z"/>
+        <path class="lid" d="M92 100 Q200 70 308 100 L300 112 L100 112 Z"/>
+        <g class="straw"><rect x="214" y="12" width="20" height="330" rx="2" transform="rotate(12 224 180)"/></g>
+        <path class="shine" d="M122 140 L140 380"/>
+      </svg>
+    </button>
     <div>
       <h2>奶茶<b>博物馆</b></h2>
       <p class="lead" style="margin-top:14px">课程小组期末作业：一个关于奶茶的小网站。“发现美味、记录生活、分享快乐”，暖橙色配插画感的奶茶杯，5 个页面。</p>
@@ -404,170 +423,47 @@ document.getElementById('wall').innerHTML=wall.map(k=>`<button class="zoom" type
 const vids=[...document.querySelectorAll('.demo video')];
 const vio=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(still)continue;if(e.isIntersecting){const p=v.play();if(p)p.catch(()=>{v.controls=true})}else v.pause()}},{threshold:.4});
 for(const v of vids){if(still)v.controls=true;vio.observe(v);v.addEventListener('click',()=>{v.paused?v.play():v.pause()})}
-const pagesEl=document.getElementById('pages'),cup=document.getElementById('cup'),ccv=document.getElementById('cupCv'),cc=ccv.getContext('2d'),cupHint=document.getElementById('cupHint'),dive=document.getElementById('dive'),dcv=document.getElementById('diveCv'),dctx=dcv.getContext('2d'),lids=document.getElementById('lids'),teaSite=document.getElementById('teaSite'),teaTabs=document.getElementById('teaTabs'),teaImg=document.getElementById('teaImg'),teaView=document.getElementById('teaView'),teaClose=document.getElementById('teaClose');
+const pagesEl=document.getElementById('pages'),cup=document.getElementById('cup'),dive=document.getElementById('dive'),dcv=document.getElementById('diveCv'),dctx=dcv.getContext('2d'),lids=document.getElementById('lids'),teaSite=document.getElementById('teaSite'),teaTabs=document.getElementById('teaTabs'),teaImg=document.getElementById('teaImg'),teaView=document.getElementById('teaView'),teaClose=document.getElementById('teaClose');
 pagesEl.innerHTML=pages.map(p=>`<button type="button" data-p="${p[0]}"><img src="img/milktea/${p[0]}.jpg" alt="" loading="lazy"><span><b>${esc(p[1])}</b>${esc(p[2])}</span></button>`).join('');
-const TEA='#e6c49c',TEA_DEEP='#c8935f',PEARL='#2e1f17';
-const HINT='按住杯子，吸一口 · 喝完就进去了';
 let teaPage='index',diving=false,lastFocus=null;
 const showPage=k=>{teaPage=k;const p=pages.find(x=>x[0]===k);teaImg.src=`img/milktea/${k}-long.jpg`;teaImg.alt=`奶茶博物馆${p[1]}页面截图`;teaView.scrollTop=0;teaTabs.innerHTML=pages.map(x=>`<button type="button" data-p="${x[0]}" aria-pressed="${x[0]===k}">${esc(x[1])}</button>`).join('')};
 teaTabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showPage(b.dataset.p)});
-
-/* the cup: drawn in a 400×470 frame, tilted about the base point (200,420) */
-const S={level:1,tilt:0,tiltV:0,slosh:0,sloshV:0,lift:0,squash:0,sipping:false,auto:false,heldAt:0,idle:0,t:0,px:-1,py:-1,hover:false,visible:false,run:false};
-const BASE=[200,420],STRAW_B=[186,404],STRAW_T=[238,14],STRAW_W=22;
-const pearlsHome=[[150,392],[176,398],[204,396],[232,398],[256,390],[160,368],[188,372],[216,370],[244,366],[172,346],[200,348],[228,344],[214,324]];
-const pearls=pearlsHome.map(([x,y],i)=>({hx:x,hy:y,x,y,state:'cup',u:0,ph:i*.7,drop:0}));
-const pops=[],words=[];
-const SLURP=['吸溜','咕噜','滋——','咕咚'];
-let nextPearl=0;
-const glassPath=c=>{c.beginPath();c.moveTo(104,112);c.lineTo(296,112);c.lineTo(270,412);c.quadraticCurveTo(200,426,130,412);c.closePath()};
-const strawAt=u=>[STRAW_B[0]+(STRAW_T[0]-STRAW_B[0])*u,STRAW_B[1]+(STRAW_T[1]-STRAW_B[1])*u-S.lift];
-const sizeCup=()=>{const d=Math.min(devicePixelRatio||1,2),w=ccv.clientWidth;ccv.width=w*d;ccv.height=w*470/400*d};
-new ResizeObserver(sizeCup).observe(ccv);
-const toLocal=(x,y)=>{const r=ccv.getBoundingClientRect(),k=400/r.width;let lx=(x-r.left)*k,ly=(y-r.top)*k;const a=-S.tilt,dx=lx-BASE[0],dy=ly-BASE[1];return[BASE[0]+dx*Math.cos(a)-dy*Math.sin(a),BASE[1]+dx*Math.sin(a)+dy*Math.cos(a)]};
-const toScreen=(x,y)=>{const r=ccv.getBoundingClientRect(),k=r.width/400,a=S.tilt,dx=x-BASE[0],dy=y-BASE[1];return[r.left+(BASE[0]+dx*Math.cos(a)-dy*Math.sin(a))*k,r.top+(BASE[1]+dx*Math.sin(a)+dy*Math.cos(a))*k]};
-
-const drawCup=()=>{
-  const d=ccv.width/400,c=cc,col=ink(),t=S.t;
-  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,ccv.width,ccv.height);
-  c.setTransform(d,0,0,d,0,0);
-  c.translate(BASE[0],BASE[1]);c.rotate(S.tilt);c.scale(1+S.squash*.6,1-S.squash);c.translate(-BASE[0],-BASE[1]);
-  c.lineJoin='round';c.lineCap='round';
-  /* liquid: surface stays level against the tilt, plus slosh and a small wave */
-  const ys=404-S.level*268,m=Math.tan(-S.tilt*.92+S.slosh),amp=2+Math.abs(S.sloshV)*30+(S.sipping?2:0);
-  c.save();glassPath(c);c.clip();
-  if(S.level>.004){
-    c.beginPath();c.moveTo(80,440);
-    for(let x=80;x<=320;x+=8)c.lineTo(x,ys+(x-200)*m+Math.sin(x*.045+t*.004)*amp);
-    c.lineTo(320,440);c.closePath();
-    const g=c.createLinearGradient(0,ys,0,420);g.addColorStop(0,TEA);g.addColorStop(1,TEA_DEEP);c.fillStyle=g;c.fill();
-  }
-  for(const p of pearls){if(p.state!=='cup')continue;
-    const bob=Math.sin(t*.003+p.ph)*(S.level>.1?3:.5)*(S.hover?2:1);
-    p.x+=((p.hx+S.tilt*-160*(p.hy-300)/100)-p.x)*.12;p.x=Math.max(140,Math.min(260,p.x));
-    const y=p.hy+bob-p.drop;p.drop*=.9;
-    c.beginPath();c.arc(p.x,y,12,0,Math.PI*2);c.fillStyle=PEARL;c.fill();
-    c.beginPath();c.arc(p.x-4,y-4,3,0,Math.PI*2);c.fillStyle='rgba(255,255,255,.35)';c.fill()}
-  c.restore();
-  /* straw: striped, pierces the film; pearls ride up inside it */
-  const [bx,by]=strawAt(0),[tx,ty]=strawAt(1),ang=Math.atan2(ty-by,tx-bx),len=Math.hypot(tx-bx,ty-by);
-  c.save();c.translate(bx,by);c.rotate(ang);
-  c.beginPath();c.rect(0,-STRAW_W/2,len,STRAW_W);c.save();c.clip();
-  c.fillStyle='rgba(255,255,255,.04)';c.fillRect(0,-STRAW_W/2,len,STRAW_W);
-  c.strokeStyle='rgba(255,74,28,.22)';c.lineWidth=7;
-  for(let s=-40;s<len+40;s+=26){c.beginPath();c.moveTo(s,-STRAW_W);c.lineTo(s+18,STRAW_W);c.stroke()}
-  for(const p of pearls)if(p.state==='straw'){c.beginPath();c.arc(p.u*len,0,9,0,Math.PI*2);c.fillStyle=PEARL;c.fill()}
-  c.restore();
-  c.strokeStyle='#ff4a1c';c.lineWidth=1.5;c.strokeRect(0,-STRAW_W/2,len,STRAW_W);
-  c.restore();
-  /* glass, sealed film, cup sticker */
-  c.strokeStyle=col;c.lineWidth=1.6;glassPath(c);c.stroke();
-  c.globalAlpha=.25;c.beginPath();c.moveTo(122,146);c.lineTo(140,390);c.stroke();c.globalAlpha=1;
-  c.beginPath();c.moveTo(94,104);c.lineTo(306,104);c.lineTo(302,114);c.lineTo(98,114);c.closePath();c.fillStyle=getComputedStyle(document.body).backgroundColor;c.fill();c.stroke();
-  c.save();c.translate(200,262);c.rotate(-.05);
-  c.fillStyle='#fffaf3';c.strokeStyle=col;c.lineWidth=1.2;c.beginPath();c.roundRect(-58,-32,116,64,4);c.fill();c.stroke();
-  c.fillStyle='#2a1a10';c.textAlign='center';
-  c.font='600 15px "Noto Sans SC",sans-serif';c.fillText('奶茶博物馆',0,-8);
-  c.font='400 10px "Noto Sans SC",sans-serif';c.fillStyle='#7a5a44';c.fillText('七分糖 · 少冰 · 加珍珠',0,9);
-  c.fillStyle='#ff4a1c';c.fillText(`No.${String(Math.round((1-S.level)*100)).padStart(2,'0')} · 小组作业`,0,24);
-  c.restore();
-  c.setTransform(d,0,0,d,0,0);
-  for(const p of pops){c.beginPath();c.arc(p.x,p.y,9,0,Math.PI*2);c.fillStyle=PEARL;c.globalAlpha=Math.max(0,p.a);c.fill()}
-  c.globalAlpha=1;c.textAlign='center';
-  for(const w of words){c.globalAlpha=Math.max(0,w.a);c.fillStyle='#ff4a1c';c.font=`600 ${w.size}px "Noto Sans SC",sans-serif`;c.save();c.translate(w.x,w.y);c.rotate(w.r);c.fillText(w.text,0,0);c.restore()}
-  c.globalAlpha=1;
-};
-
-const say=()=>{const [x,y]=strawAt(1),k=Math.cos(S.tilt);words.push({text:SLURP[Math.random()*SLURP.length|0],x:x*k+20+Math.random()*50,y:y+30+Math.random()*30,vy:-.5,a:1,r:(Math.random()-.5)*.4,size:15+Math.random()*7})};
-let lastWord=0,lastPearl=0,prev=0;
-const step=now=>{
-  const dt=Math.min(100,now-(prev||now));prev=now;S.t=now;
-  let target=0;
-  if(S.px>=0){const r=ccv.getBoundingClientRect(),cx=r.left+r.width/2;target=Math.max(-.14,Math.min(.14,(S.px-cx)/r.width*.22))}
-  if(S.sipping)target*=.4;
-  S.tiltV+=(target-S.tilt)*.06;S.tiltV*=.84;S.tilt+=S.tiltV;
-  S.sloshV+=-S.slosh*.05-S.tiltV*.9;S.sloshV*=.95;S.slosh+=S.sloshV;
-  S.lift+=((S.hover||S.sipping?-14:0)-S.lift)*.15;
-  S.squash+=((S.sipping?.018+Math.sin(now*.03)*.008:0)-S.squash)*.2;
-  if(S.sipping){
-    const rate=S.auto?.75:.42;S.level=Math.max(0,S.level-rate*dt/1000);S.idle=0;
-    if(now-lastPearl>(S.auto?170:280)){lastPearl=now;const p=pearls.find(q=>q.state==='cup'&&q.hy>404-S.level*268-30)||pearls.find(q=>q.state==='cup');if(p){p.state='straw';p.u=0}}
-    if(now-lastWord>(S.auto?380:520)){lastWord=now;say()}
-    cupHint.textContent=`已喝 ${Math.round((1-S.level)*100)}%`;
-    if(S.level<=0&&!diving)finish();
-  }else if(!diving){
-    S.idle+=dt;
-    if(S.idle>1400&&S.level<1){S.level=Math.min(1,S.level+dt/1000*.5);
-      for(const p of pearls)if(p.state==='gone'&&Math.random()<.04){p.state='cup';p.drop=120}
-      if(S.level>=1)cupHint.textContent=HINT}
-  }
-  for(const p of pearls)if(p.state==='straw'){p.u+=dt/(S.auto?300:420);if(p.u>=1){p.state='gone';const [x,y]=strawAt(1);pops.push({x,y,vx:(Math.random()-.3)*3,vy:-4-Math.random()*3,a:1})}}
-  for(let i=pops.length-1;i>=0;i--){const p=pops[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.25;p.a-=.02;if(p.a<=0)pops.splice(i,1)}
-  for(let i=words.length-1;i>=0;i--){const w=words[i];w.y+=w.vy;w.a-=.018;if(w.a<=0)words.splice(i,1)}
-  drawCup();
-  const busy=S.sipping||diving||Math.abs(S.tiltV)>1e-4||Math.abs(S.sloshV)>1e-4||pops.length||words.length||S.level<1||S.hover||S.px>=0;
-  if(S.visible&&busy)requestAnimationFrame(step);else S.run=false;
-};
-const wake=()=>{if(!S.run&&S.visible){S.run=true;prev=0;requestAnimationFrame(step)}};
-new IntersectionObserver(es=>{S.visible=es[0].isIntersecting;if(still){drawCup();return}wake()}).observe(ccv);
-addEventListener('pointermove',e=>{if(!S.visible)return;const r=ccv.getBoundingClientRect();S.px=(e.clientY>r.top-200&&e.clientY<r.bottom+200)?e.clientX:-1;const [lx,ly]=toLocal(e.clientX,e.clientY);S.hover=lx>80&&lx<320&&ly>0&&ly<430});
-
-const startSip=auto=>{if(diving)return;if(still){enter();return}S.sipping=true;S.auto=auto;S.heldAt=performance.now();wake()};
-const stopSip=()=>{if(!S.sipping||S.auto)return;if(performance.now()-S.heldAt<220){S.auto=true;return}S.sipping=false;S.idle=0;cupHint.textContent=S.level<1?`已喝 ${Math.round((1-S.level)*100)}% · 松手会慢慢续杯`:HINT};
-cup.addEventListener('pointerdown',e=>{if(e.button!==0)return;try{cup.setPointerCapture(e.pointerId)}catch{}teaPage='index';startSip(false)});
-cup.addEventListener('pointerup',stopSip);cup.addEventListener('pointercancel',stopSip);
-cup.addEventListener('contextmenu',e=>e.preventDefault());
-cup.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();teaPage='index';startSip(false)}});
-cup.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stopSip()});
-cup.addEventListener('click',e=>e.preventDefault());
-pagesEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;teaPage=b.dataset.p;lastFocus=b;cup.scrollIntoView({block:'center',behavior:still?'auto':'smooth'});setTimeout(()=>startSip(true),still?0:450)});
-document.getElementById('sip').addEventListener('click',()=>{teaPage='index';startSip(true)});
-
-/* the dive: up the straw, out into the tea, blink awake inside the site */
 const openSite=()=>{showPage(teaPage);teaSite.hidden=false;document.documentElement.style.overflow='hidden';teaClose.focus({preventScroll:true})};
-const finish=()=>{diving=true;lastFocus=lastFocus||cup;const [x,y]=toScreen(...strawAt(1));setTimeout(()=>{S.sipping=false;S.auto=false;tunnel(x,y)},260)};
-const enter=()=>{diving=true;lastFocus=document.activeElement;openSite()};
-const tunnel=(ox,oy)=>{
-  const d=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight,cx=W/2,cy=H/2;
-  dcv.width=W*d;dcv.height=H*d;dctx.setTransform(d,0,0,d,0,0);dive.hidden=false;
-  const far=Math.hypot(W,H),flyers=Array.from({length:16},(_,i)=>({a:Math.random()*Math.PI*2,z:1+i/16*1.2})),bubbles=Array.from({length:40},()=>({x:Math.random()*W,y:H+Math.random()*H,r:6+Math.random()*22,v:1.5+Math.random()*3,w:Math.random()*6}));
-  const t0=performance.now(),A=760,B=760;
+const closeSite=()=>{teaSite.classList.add('leaving');setTimeout(()=>{teaSite.hidden=true;teaSite.classList.remove('leaving','waking');document.documentElement.style.overflow='';cup.classList.remove('sipping');diving=false;lastFocus?.focus({preventScroll:true})},still?0:350)};
+teaClose.addEventListener('click',closeSite);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!teaSite.hidden)closeSite()});
+const sipInto=(k,from)=>{
+  if(diving)return;diving=true;lastFocus=document.activeElement;teaPage=k||'index';
+  if(still){openSite();return}
+  cup.classList.add('sipping');
+  const r=(from||cup).getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2;
+  const d=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;
+  dcv.width=W*d;dcv.height=H*d;dctx.setTransform(d,0,0,d,0,0);
+  const bubbles=Array.from({length:46},()=>({x:Math.random()*W,y:H+Math.random()*H*.8,r:8+Math.random()*18,v:2+Math.random()*4,w:Math.random()*6}));
+  dive.hidden=false;
+  const t0=performance.now(),RISE=1150;
   const frame=t=>{
-    const e=t-t0,c=dctx;c.clearRect(0,0,W,H);
-    if(e<A){
-      const k=e/A,grow=k*k*(1.4-.4*k),R=8+far*grow,x=ox+(cx-ox)*Math.min(1,k*1.6),y=oy+(cy-oy)*Math.min(1,k*1.6);
-      c.save();c.beginPath();c.arc(x,y,R,0,Math.PI*2);c.clip();
-      c.fillStyle=TEA_DEEP;c.fillRect(0,0,W,H);
-      const speed=e/90;
-      for(let i=30;i>=0;i--){const z=((i-speed%1)/30)*3+.05,r=far*.12/z;if(r<4)continue;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.strokeStyle=(i+Math.floor(speed))%2?'#ff4a1c':'#fff3e6';c.lineWidth=Math.max(1,r*.09);c.globalAlpha=Math.min(1,.25+.75/z/3);c.stroke()}
-      c.globalAlpha=1;
-      for(const f of flyers){f.z-=.03;if(f.z<.08)f.z+=2.2;const r=far*.06/f.z,s=14/f.z;c.beginPath();c.arc(x+Math.cos(f.a)*r,y+Math.sin(f.a)*r,s,0,Math.PI*2);c.fillStyle=PEARL;c.fill()}
-      const glow=c.createRadialGradient(x,y,0,x,y,far*.08);glow.addColorStop(0,'rgba(255,248,236,.95)');glow.addColorStop(1,'rgba(255,248,236,0)');c.fillStyle=glow;c.fillRect(0,0,W,H);
-      c.restore();
-      c.beginPath();c.arc(x,y,R,0,Math.PI*2);c.strokeStyle='#ff4a1c';c.lineWidth=3;c.stroke();
-    }else{
-      const k=Math.min(1,(e-A)/B);
-      const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f3dcc0');g.addColorStop(1,TEA_DEEP);c.fillStyle=g;c.fillRect(0,0,W,H);
-      c.globalAlpha=.18;c.fillStyle='#fff';
-      for(let i=0;i<7;i++){const x=W*(i+.5)/7+Math.sin(t/700+i)*40;c.beginPath();c.moveTo(x-30,0);c.lineTo(x+30,0);c.lineTo(x+120,H);c.lineTo(x+40,H);c.fill()}
-      c.globalAlpha=1;
-      for(const b of bubbles){b.y-=b.v*(1+k*2);b.w+=.05;const bx=b.x+Math.sin(b.w)*10;c.beginPath();c.arc(bx,b.y,b.r,0,Math.PI*2);c.fillStyle=PEARL;c.fill();c.beginPath();c.arc(bx-b.r*.35,b.y-b.r*.35,b.r*.22,0,Math.PI*2);c.fillStyle='rgba(255,255,255,.35)';c.fill();if(b.y<-30)b.y=H+30}
-      c.fillStyle=`rgba(255,248,236,${Math.max(0,.9-k*1.5)})`;c.fillRect(0,0,W,H);
-    }
-    if(e<A+B)requestAnimationFrame(frame);else blink();
+    const k=Math.min(1,(t-t0)/RISE),e=k<.5?2*k*k:1-(-2*k+2)**2/2;
+    dctx.clearRect(0,0,W,H);
+    const R=Math.hypot(Math.max(ox,W-ox),Math.max(oy,H-oy))*e*1.1;
+    dctx.save();dctx.beginPath();
+    for(let a=0;a<=Math.PI*2+.01;a+=Math.PI/48){const wob=1+Math.sin(a*6+t/90)*.04*(1-e*.5);const rr=R*wob;a===0?dctx.moveTo(ox+Math.cos(a)*rr,oy+Math.sin(a)*rr):dctx.lineTo(ox+Math.cos(a)*rr,oy+Math.sin(a)*rr)}
+    dctx.closePath();
+    const g=dctx.createRadialGradient(ox,oy,0,ox,oy,Math.max(R,1));g.addColorStop(0,'#c99566');g.addColorStop(1,'#e8cba6');
+    dctx.fillStyle=g;dctx.fill();dctx.clip();
+    for(const b of bubbles){b.y-=b.v*(1+e*3);b.w+=.05;const bx=b.x+Math.sin(b.w)*8;dctx.beginPath();dctx.arc(bx,b.y,b.r,0,Math.PI*2);dctx.fillStyle='#3b2a20';dctx.fill();dctx.beginPath();dctx.arc(bx-b.r*.35,b.y-b.r*.35,b.r*.22,0,Math.PI*2);dctx.fillStyle='rgba(255,255,255,.35)';dctx.fill();if(b.y<-30)b.y=H+30}
+    dctx.restore();
+    if(k<1||t-t0<RISE+380)requestAnimationFrame(frame);else blink();
   };
   requestAnimationFrame(frame);
 };
 const blink=()=>{
   lids.hidden=false;lids.className='lids shut';
-  setTimeout(()=>{dive.hidden=true;openSite();teaSite.classList.add('waking');lids.className='lids wake';setTimeout(()=>{lids.hidden=true;lids.className='lids'},1500)},420);
+  setTimeout(()=>{dive.hidden=true;openSite();teaSite.classList.add('waking');lids.className='lids wake';setTimeout(()=>{lids.hidden=true;lids.className='lids'},1500)},520);
 };
-const closeSite=()=>{
-  const [x,y]=toScreen(...strawAt(1));teaSite.style.setProperty('--ox',`${x}px`);teaSite.style.setProperty('--oy',`${y}px`);
-  teaSite.classList.add('leaving');
-  setTimeout(()=>{teaSite.hidden=true;teaSite.classList.remove('leaving','waking');document.documentElement.style.overflow='';diving=false;S.idle=1400;cupHint.textContent='续杯中…';wake();lastFocus?.focus({preventScroll:true});lastFocus=null},still?0:650)};
-teaClose.addEventListener('click',closeSite);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!teaSite.hidden)closeSite()});
+cup.addEventListener('click',()=>sipInto('index',cup));
+document.getElementById('sip').addEventListener('click',()=>sipInto('index',cup));
+pagesEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)sipInto(b.dataset.p,cup)});
 
 if(fine&&!still){
   document.addEventListener('pointermove',e=>{
