@@ -433,7 +433,7 @@ const closeSite=()=>{teaSite.classList.add('leaving');setTimeout(()=>{teaSite.hi
 teaClose.addEventListener('click',closeSite);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!teaSite.hidden)closeSite()});
 const sipInto=(k,from)=>{
-  if(diving)return;diving=true;lastFocus=document.activeElement;teaPage=k||'index';
+  if(diving)return;diving=true;lastFocus=document.activeElement;teaPage=k||'index';new Image().src=`img/milktea/${teaPage}-long.jpg`;
   if(still){openSite();return}
   cup.classList.add('sipping');
   const r=(from||cup).getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2;
